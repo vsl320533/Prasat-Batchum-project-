@@ -4,6 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Prasat-Batchum | ប្រាសាទបាតជុំ</title>
+
+  <!-- Open Graph (Facebook Link Preview) - ប្តូរ URL ទៅជា Link ពិតរបស់អ្នក -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ruins Around Angkor" />
+  <meta property="og:title" content="ប្រាសាទបាតជុំ (Prasat-Batchum)" />
+  <meta property="og:description" content="កម្រងរូបភាព និងឯកសារប្រវត្តិសាស្ត្រពាក់កណ្តាលសតវត្សទី ១០ — ម៉ោងបើក៖ ៦:០០ ព្រឹក ដល់ ៦:៣០ ល្ងាច។" />
+  <meta property="og:url" content="https://your-domain.example/prasat-batchum/" />
+  <meta property="og:image" content="https://your-domain.example/prasat-batchum/images/remarked-batchum.jpg" />
+  <meta property="og:image:alt" content="ប្រាសាទបាតជុំ (Prasat-Batchum)" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;600;700&display=swap" rel="stylesheet" />
@@ -16,6 +26,7 @@
       --text: #2b2623;
       --muted: #6b625c;
       --border: #e5ddd5;
+      --fb: #1877f2;
     }
 
     * {
@@ -48,13 +59,84 @@
       font-size: 1rem;
       opacity: 0.92;
       max-width: 680px;
-      margin: 0 auto;
+      margin: 0 auto 1.25rem;
+    }
+
+    .share-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.6rem 1.1rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-fb {
+      background: var(--fb);
+      color: #fff;
+    }
+
+    .btn-light {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
     }
 
     .container {
       max-width: 1100px;
       margin: 0 auto;
       padding: 1.5rem 1rem 3rem;
+    }
+
+    .caption-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .caption-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .caption-header strong {
+      color: var(--primary-dark);
+      font-size: 0.98rem;
+    }
+
+    .caption-text {
+      white-space: pre-line;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #faf7f3;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
     }
 
     .controls {
@@ -169,12 +251,34 @@
       color: var(--muted);
     }
 
-    .card-file {
+    .card-footer {
       margin-top: auto;
-      padding-top: 0.5rem;
+      padding-top: 0.65rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card-file {
       font-size: 0.8rem;
       color: var(--muted);
       font-family: monospace;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .fb-card-link {
+      font-size: 0.8rem;
+      color: var(--fb);
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .fb-card-link:hover {
+      text-decoration: underline;
     }
 
     .lightbox {
@@ -230,9 +334,25 @@
   <header>
     <h1>ប្រាសាទបាតជុំ (Prasat-Batchum)</h1>
     <p>កម្រងរូបភាព និងឯកសារប្រវត្តិសាស្ត្រពាក់កណ្តាលសតវត្សទី ១០ — ម៉ោងបើក៖ ៦:០០ ព្រឹក ដល់ ៦:៣០ ល្ងាច</p>
+    <div class="share-actions">
+      <a id="fbShareBtn" class="btn btn-fb" href="#" target="_blank" rel="noopener noreferrer">
+        ចែករំលែកលើ Facebook
+      </a>
+      <button id="copyLinkBtn" class="btn btn-light" type="button">
+        ចម្លង Link
+      </button>
+    </div>
   </header>
 
   <main class="container">
+    <section class="caption-box" aria-label="Facebook Caption">
+      <div class="caption-header">
+        <strong>Caption សម្រាប់បង្ហោះលើ Facebook</strong>
+        <button id="copyCaptionBtn" class="filter-btn active" type="button">ចម្លង Caption</button>
+      </div>
+      <div id="fbCaptionText" class="caption-text"></div>
+    </section>
+
     <div class="controls">
       <div class="search-box">
         <input type="text" id="searchInput" placeholder="ស្វែងរកតាមឈ្មោះ ឬឈ្មោះឯកសារ..." />
@@ -258,77 +378,30 @@
   </footer>
 
   <script>
+    const SHARE_URL = window.location.href.startsWith('http')
+      ? window.location.href
+      : 'https://your-domain.example/prasat-batchum/';
+
+    const FACEBOOK_CAPTION = `🏛️ ប្រាសាទបាតជុំ (Prasat-Batchum) — សម្បត្តិបេតិកភណ្ឌពាក់កណ្តាលសតវត្សទី ១០
+
+កម្រងរូបភាព និងឯកសារសិក្សាអំពីតួប្រាសាទឥដ្ឋទាំងបី ខឿនថ្មបាយក្រួម រូបតោ និងក្បាច់ចម្លាក់ថ្មភក់ជុំវិញទីតាំងប្រាសាទ។
+🕒 ម៉ោងបើក៖ ៦:០០ ព្រឹក ដល់ ៦:៣០ ល្ងាច
+
+🔗 មើលកម្រងរូបភាពពេញលេញ៖ ${SHARE_URL}
+
+#ប្រាសាទបាតជុំ #PrasatBatchum #Angkor #បេតិកភណ្ឌខ្មែរ #CambodiaHeritage`;
+
     const assets = [
-      {
-        file: 'remarked-batchum.jpg',
-        title: 'ផ្លាកម៉ោងបើក-បិទ',
-        desc: 'បញ្ជាក់ម៉ោងបើកពី ៦:០០ ព្រឹក ដល់ ៦:៣០ ល្ងាច។',
-        category: 'info',
-        label: 'ផ្លាក & ច្រកចូល'
-      },
-      {
-        file: 'remarked-batchum1.jpg',
-        title: 'សិលាចារឹកច្រកខាងកើត',
-        desc: 'ផ្លាកប្រាសាទបាតជុំ ពាក់កណ្តាលសតវត្សទី ១០។',
-        category: 'info',
-        label: 'ផ្លាក & ច្រកចូល'
-      },
-      {
-        file: 'batchum1.jpg',
-        title: 'ទិដ្ឋភាពពីផ្លូវចូល',
-        desc: 'ផ្លូវដើរចូលកាត់ព្រៃទៅកាន់តួប្រាសាទទាំងបី។',
-        category: 'towers',
-        label: 'តួប្រាសាទ'
-      },
-      {
-        file: 'batchum2.jpg',
-        title: 'តួប្រាសាទទាំងបីពីមុខ',
-        desc: 'ប្រាសាទឥដ្ឋទាំងបីឈរលើខឿនថ្មបាយក្រួម។',
-        category: 'towers',
-        label: 'តួប្រាសាទ'
-      },
-      {
-        file: 'batchum3.jpg',
-        title: 'ទិដ្ឋភាពឆៀងតួប្រាសាទ',
-        desc: 'មុំថតឆៀងបង្ហាញពីរចនាសម្ព័ន្ធឥដ្ឋ និងដើមឈើជុំវិញ។',
-        category: 'towers',
-        label: 'តួប្រាសាទ'
-      },
-      {
-        file: 'batchum5.jpg',
-        title: 'ខឿន និងជញ្ជាំងប្រាសាទ',
-        desc: 'ទិដ្ឋភាពជិតនៃខឿនថ្មបាយក្រួម និងតួប្រាសាទ។',
-        category: 'towers',
-        label: 'តួប្រាសាទ'
-      },
-      {
-        file: 'batchum4.jpg',
-        title: 'ជណ្តើរ និងរូបតោ',
-        desc: 'ជណ្តើរឡើងខឿនប្រាសាទអមដោយរូបតោបុរាណ។',
-        category: 'details',
-        label: 'ចម្លាក់ & ថ្ម'
-      },
-      {
-        file: 'sandstone_relief2.jpg',
-        title: 'ក្បាច់ចម្លាក់ជិតៗ',
-        desc: 'ក្បាច់ផ្តែរ និងផ្ទាំងចម្លាក់កាលាដ៏ល្អប្រណិត។',
-        category: 'details',
-        label: 'ចម្លាក់ & ថ្ម'
-      },
-      {
-        file: 'sandstone_relief1.jpg',
-        title: 'ផ្ទាំងចម្លាក់ពេញ',
-        desc: 'ផ្ទាំងចម្លាក់ថ្មភក់ពេញនៅជុំវិញទីតាំងប្រាសាទ។',
-        category: 'details',
-        label: 'ចម្លាក់ & ថ្ម'
-      },
-      {
-        file: 'batchum_brick1.jpg',
-        title: 'បំណែកថ្មបាយក្រួម និងឥដ្ឋ',
-        desc: 'គំនរថ្ម និងឥដ្ឋបុរាណដែលនៅសេសសល់។',
-        category: 'details',
-        label: 'ចម្លាក់ & ថ្ម'
-      }
+      { file: 'remarked-batchum.jpg', title: 'ផ្លាកម៉ោងបើក-បិទ', desc: 'បញ្ជាក់ម៉ោងបើកពី ៦:០០ ព្រឹក ដល់ ៦:៣០ ល្ងាច។', category: 'info', label: 'ផ្លាក & ច្រកចូល' },
+      { file: 'remarked-batchum1.jpg', title: 'សិលាចារឹកច្រកខាងកើត', desc: 'ផ្លាកប្រាសាទបាតជុំ ពាក់កណ្តាលសតវត្សទី ១០។', category: 'info', label: 'ផ្លាក & ច្រកចូល' },
+      { file: 'batchum1.jpg', title: 'ទិដ្ឋភាពពីផ្លូវចូល', desc: 'ផ្លូវដើរចូលកាត់ព្រៃទៅកាន់តួប្រាសាទទាំងបី។', category: 'towers', label: 'តួប្រាសាទ' },
+      { file: 'batchum2.jpg', title: 'តួប្រាសាទទាំងបីពីមុខ', desc: 'ប្រាសាទឥដ្ឋទាំងបីឈរលើខឿនថ្មបាយក្រួម។', category: 'towers', label: 'តួប្រាសាទ' },
+      { file: 'batchum3.jpg', title: 'ទិដ្ឋភាពឆៀងតួប្រាសាទ', desc: 'មុំថតឆៀងបង្ហាញពីរចនាសម្ព័ន្ធឥដ្ឋ និងដើមឈើជុំវិញ។', category: 'towers', label: 'តួប្រាសាទ' },
+      { file: 'batchum5.jpg', title: 'ខឿន និងជញ្ជាំងប្រាសាទ', desc: 'ទិដ្ឋភាពជិតនៃខឿនថ្មបាយក្រួម និងតួប្រាសាទ។', category: 'towers', label: 'តួប្រាសាទ' },
+      { file: 'batchum4.jpg', title: 'ជណ្តើរ និងរូបតោ', desc: 'ជណ្តើរឡើងខឿនប្រាសាទអមដោយរូបតោបុរាណ។', category: 'details', label: 'ចម្លាក់ & ថ្ម' },
+      { file: 'sandstone_relief2.jpg', title: 'ក្បាច់ចម្លាក់ជិតៗ', desc: 'ក្បាច់ផ្តែរ និងផ្ទាំងចម្លាក់កាលាដ៏ល្អប្រណិត។', category: 'details', label: 'ចម្លាក់ & ថ្ម' },
+      { file: 'sandstone_relief1.jpg', title: 'ផ្ទាំងចម្លាក់ពេញ', desc: 'ផ្ទាំងចម្លាក់ថ្មភក់ពេញនៅជុំវិញទីតាំងប្រាសាទ។', category: 'details', label: 'ចម្លាក់ & ថ្ម' },
+      { file: 'batchum_brick1.jpg', title: 'បំណែកថ្មបាយក្រួម និងឥដ្ឋ', desc: 'គំនរថ្ម និងឥដ្ឋបុរាណដែលនៅសេសសល់។', category: 'details', label: 'ចម្លាក់ & ថ្ម' }
     ];
 
     const grid = document.getElementById('galleryGrid');
@@ -337,6 +410,23 @@
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightboxImg');
     const lightboxClose = document.getElementById('lightboxClose');
+    const fbShareBtn = document.getElementById('fbShareBtn');
+    const copyLinkBtn = document.getElementById('copyLinkBtn');
+    const copyCaptionBtn = document.getElementById('copyCaptionBtn');
+    const fbCaptionText = document.getElementById('fbCaptionText');
+
+    fbCaptionText.textContent = FACEBOOK_CAPTION;
+    fbShareBtn.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(SHARE_URL)}`;
+
+    function copyText(text, button, defaultLabel) {
+      navigator.clipboard?.writeText(text).then(() => {
+        button.textContent = 'បានចម្លង!';
+        setTimeout(() => { button.textContent = defaultLabel; }, 1800);
+      });
+    }
+
+    copyLinkBtn.addEventListener('click', () => copyText(SHARE_URL, copyLinkBtn, 'ចម្លង Link'));
+    copyCaptionBtn.addEventListener('click', () => copyText(FACEBOOK_CAPTION, copyCaptionBtn, 'ចម្លង Caption'));
 
     let currentCategory = 'all';
 
@@ -356,17 +446,23 @@
         return;
       }
 
-      grid.innerHTML = filtered.map(item => `
-        <article class="card">
-          <img src="${item.file}" alt="${item.title}" loading="lazy" onclick="openLightbox('${item.file}')" />
-          <div class="card-body">
-            <span class="badge">${item.label}</span>
-            <h2 class="card-title">${item.title}</h2>
-            <p class="card-desc">${item.desc}</p>
-            <div class="card-file">${item.file}</div>
-          </div>
-        </article>
-      `).join('');
+      grid.innerHTML = filtered.map(item => {
+        const itemShareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(SHARE_URL)}`;
+        return `
+          <article class="card">
+            <img src="${item.file}" alt="${item.title}" loading="lazy" onclick="openLightbox('${item.file}')" />
+            <div class="card-body">
+              <span class="badge">${item.label}</span>
+              <h2 class="card-title">${item.title}</h2>
+              <p class="card-desc">${item.desc}</p>
+              <div class="card-footer">
+                <span class="card-file">${item.file}</span>
+                <a class="fb-card-link" href="${itemShareUrl}" target="_blank" rel="noopener noreferrer">Share FB</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
     }
 
     function openLightbox(src) {
