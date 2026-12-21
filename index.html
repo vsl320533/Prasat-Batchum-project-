@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prasat-Batchum | ប្រាសាទបាតជុំ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --card: #ffffff;
+      --primary: #7c4a2d;
+      --primary-dark: #5c341d;
+      --text: #2b2623;
+      --muted: #6b625c;
+      --border: #e5ddd5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Kantumruy Pro', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 2.5rem 1.25rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      font-size: 1rem;
+      opacity: 0.92;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: var(--card);
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.55rem 1rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      cursor: pointer;
+      display: block;
+    }
+
+    .card-body {
+      padding: 1rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: #f0e6dc;
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .card-file {
+      margin-top: auto;
+      padding-top: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-family: monospace;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 95%;
+      max-height: 85vh;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.25rem;
+      font-size: 2rem;
+      color: #fff;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>ប្រាសាទបាតជុំ (Prasat-Batchum)</h1>
+    <p>កម្រងរូបភាព និងឯកសារប្រវត្តិសាស្ត្រពាក់កណ្តាលសតវត្សទី ១០ — ម៉ោងបើក៖ ៦:០០ ព្រឹក ដល់ ៦:៣០ ល្ងាច</p>
+  </header>
+
+  <main class="container">
+    <div class="controls">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ស្វែងរកតាមឈ្មោះ ឬឈ្មោះឯកសារ..." />
+      </div>
+      <div class="filters" id="filterBar">
+        <button class="filter-btn active" data-category="all">ទាំងអស់</button>
+        <button class="filter-btn" data-category="info">ផ្លាក & ច្រកចូល</button>
+        <button class="filter-btn" data-category="towers">តួប្រាសាទ</button>
+        <button class="filter-btn" data-category="details">ចម្លាក់ & ថ្ម</button>
+      </div>
+    </div>
+
+    <div class="grid" id="galleryGrid"></div>
+  </main>
+
+  <div class="lightbox" id="lightbox">
+    <span class="lightbox-close" id="lightboxClose">&times;</span>
+    <img id="lightboxImg" src="images/remarked-batchum.jpg" alt="Preview" />
+  </div>
+
+  <footer>
+    &copy; 2026 Prasat-Batchum Project | Ruins--Around-Angkor
+  </footer>
+
+  <script>
+    const assets = [
+      {
+        file: 'images/remarked-batchum.jpg',
+        title: 'ផ្លាកម៉ោងបើក-បិទ',
+        desc: 'បញ្ជាក់ម៉ោងបើកពី ៦:០០ ព្រឹក ដល់ ៦:៣០ ល្ងាច។',
+        category: 'info',
+        label: 'ផ្លាក & ច្រកចូល'
+      },
+      {
+        file: 'images/remarked-batchum1.jpg',
+        title: 'សិលាចារឹកច្រកខាងកើត',
+        desc: 'ផ្លាកប្រាសាទបាតជុំ ពាក់កណ្តាលសតវត្សទី ១០។',
+        category: 'info',
+        label: 'ផ្លាក & ច្រកចូល'
+      },
+      {
+        file: 'images/batchum1.jpg',
+        title: 'ទិដ្ឋភាពពីផ្លូវចូល',
+        desc: 'ផ្លូវដើរចូលកាត់ព្រៃទៅកាន់តួប្រាសាទទាំងបី។',
+        category: 'towers',
+        label: 'តួប្រាសាទ'
+      },
+      {
+        file: 'images/batchum2.jpg',
+        title: 'តួប្រាសាទទាំងបីពីមុខ',
+        desc: 'ប្រាសាទឥដ្ឋទាំងបីឈរលើខឿនថ្មបាយក្រួម។',
+        category: 'towers',
+        label: 'តួប្រាសាទ'
+      },
+      {
+        file: 'images/batchum3.jpg',
+        title: 'ទិដ្ឋភាពឆៀងតួប្រាសាទ',
+        desc: 'មុំថតឆៀងបង្ហាញពីរចនាសម្ព័ន្ធឥដ្ឋ និងដើមឈើជុំវិញ។',
+        category: 'towers',
+        label: 'តួប្រាសាទ'
+      },
+      {
+        file: 'images/batchum5.jpg',
+        title: 'ខឿន និងជញ្ជាំងប្រាសាទ',
+        desc: 'ទិដ្ឋភាពជិតនៃខឿនថ្មបាយក្រួម និងតួប្រាសាទ។',
+        category: 'towers',
+        label: 'តួប្រាសាទ'
+      },
+      {
+        file: 'images/batchum4.jpg',
+        title: 'ជណ្តើរ និងរូបតោ',
+        desc: 'ជណ្តើរឡើងខឿនប្រាសាទអមដោយរូបតោបុរាណ។',
+        category: 'details',
+        label: 'ចម្លាក់ & ថ្ម'
+      },
+      {
+        file: 'images/sandstone_relief2.jpg',
+        title: 'ក្បាច់ចម្លាក់ជិតៗ',
+        desc: 'ក្បាច់ផ្តែរ និងផ្ទាំងចម្លាក់កាលាដ៏ល្អប្រណិត។',
+        category: 'details',
+        label: 'ចម្លាក់ & ថ្ម'
+      },
+      {
+        file: 'images/sandstone_relief1.jpg',
+        title: 'ផ្ទាំងចម្លាក់ពេញ',
+        desc: 'ផ្ទាំងចម្លាក់ថ្មភក់ពេញនៅជុំវិញទីតាំងប្រាសាទ។',
+        category: 'details',
+        label: 'ចម្លាក់ & ថ្ម'
+      },
+      {
+        file: 'images/batchum_brick1.jpg',
+        title: 'បំណែកថ្មបាយក្រួម និងឥដ្ឋ',
+        desc: 'គំនរថ្ម និងឥដ្ឋបុរាណដែលនៅសេសសល់។',
+        category: 'details',
+        label: 'ចម្លាក់ & ថ្ម'
+      }
+    ];
+
+    const grid = document.getElementById('galleryGrid');
+    const searchInput = document.getElementById('searchInput');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    let currentCategory = 'all';
+
+    function renderGallery() {
+      const keyword = searchInput.value.trim().toLowerCase();
+      const filtered = assets.filter(item => {
+        const matchCat = currentCategory === 'all' || item.category === currentCategory;
+        const matchSearch =
+          item.title.toLowerCase().includes(keyword) ||
+          item.desc.toLowerCase().includes(keyword) ||
+          item.file.toLowerCase().includes(keyword);
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="empty">មិនមានរូបភាពត្រូវនឹងការស្វែងរកទេ។</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="card">
+          <img src="${item.file}" alt="${item.title}" loading="lazy" onclick="openLightbox('${item.file}')" />
+          <div class="card-body">
+            <span class="badge">${item.label}</span>
+            <h2 class="card-title">${item.title}</h2>
+            <p class="card-desc">${item.desc}</p>
+            <div class="card-file">${item.file}</div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openLightbox(src) {
+      lightboxImg.src = src;
+      lightbox.classList.add('open');
+    }
+
+    lightboxClose.addEventListener('click', () => lightbox.classList.remove('open'));
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) lightbox.classList.remove('open');
+    });
+
+    searchInput.addEventListener('input', renderGallery);
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCategory = btn.dataset.category;
+        renderGallery();
+      });
+    });
+
+    renderGallery();
+  </script>
+</body>
+</html>
